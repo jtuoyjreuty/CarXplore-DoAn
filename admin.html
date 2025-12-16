@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị - CarXplore</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 sidebar d-flex flex-column p-0">
+            <div class="p-4 text-center border-bottom border-secondary mb-3">
+                <h4 class="fw-bold m-0 text-uppercase text-white"><i class="fas fa-user-shield me-2"></i> ADMIN</h4>
+            </div>
+            
+            <div class="nav flex-column nav-pills flex-grow-1" id="v-pills-tab" role="tablist">
+                <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#content-cars"><i class="fas fa-car me-3"></i> Quản lý Xe</button>
+                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-news"><i class="fas fa-newspaper me-3"></i> Tin tức</button>
+                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-orders"><i class="fas fa-clipboard-list me-3"></i> Đặt lịch</button>
+                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-contacts"><i class="fas fa-envelope me-3"></i> Liên hệ</button>
+            </div>
+            
+            <div class="p-3 mt-auto border-top border-secondary">
+                <button onclick="logout()" class="btn btn-outline-danger w-100 rounded-pill fw-bold"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</button>
+            </div>
+        </div>
+
+        <div class="col-md-10 main-content">
+            <div class="tab-content" id="v-pills-tabContent">
+                
+                <div class="tab-pane fade show active" id="content-cars">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold">Danh sách xe đang bán</h3>
+                        <button class="btn btn-success" onclick="openCarModal('add')"><i class="fas fa-plus me-2"></i> Thêm xe mới</button>
+                    </div>
+                    <div class="card border-0 shadow-sm">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light"><tr><th class="ps-4">Ảnh</th> <th>Tên xe</th> <th>Giá bán</th> <th>Odo</th> <th class="text-end pe-4">Hành động</th></tr></thead>
+                            <tbody id="carTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="content-news">
+                     <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold">Tin tức & Sự kiện</h3>
+                        <button class="btn btn-primary" onclick="openNewsModal('add')"><i class="fas fa-plus me-2"></i> Đăng tin mới</button>
+                     </div>
+                     <div class="card border-0 shadow-sm">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light"><tr><th class="ps-4">Ảnh</th> <th>Tiêu đề</th> <th>Ngày đăng</th> <th>Danh mục</th> <th class="text-end pe-4">Hành động</th></tr></thead>
+                            <tbody id="newsTableBody"></tbody>
+                        </table>
+                     </div>
+                </div>
+
+                <div class="tab-pane fade" id="content-orders">
+                    <h3 class="fw-bold mb-4">Khách đặt lịch</h3>
+                    <div class="card border-0 shadow-sm">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Mã</th> 
+                                    <th>Ngày</th> 
+                                    <th>Khách hàng</th> 
+                                    <th>SĐT</th> 
+                                    <th>Xe quan tâm</th> 
+                                    <th>Trạng thái</th> 
+                                    <th class="text-end pe-4">Xử lý</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orderTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="content-contacts">
+                    <h3 class="fw-bold mb-4">Hộp thư liên hệ</h3>
+                    <div class="card border-0 shadow-sm">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Ngày</th> 
+                                    <th>Tên</th> 
+                                    <th>Email</th> 
+                                    <th>SĐT</th> 
+                                    <th>Nội dung</th> 
+                                    <th class="text-end pe-4">Xóa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="carModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="carModalTitle">Thông tin xe</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="carForm">
+                    <input type="hidden" id="carIndex">
+                    <div class="mb-3"><label class="fw-bold">Tên xe</label><input type="text" id="carName" class="form-control" required></div>
+                    <div class="row">
+                        <div class="col-6 mb-3"><label class="fw-bold">Giá tiền</label><input type="text" id="carPrice" class="form-control" required></div>
+                        <div class="col-6 mb-3"><label class="fw-bold">Số Km</label><input type="text" id="carOdo" class="form-control"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3"><label class="fw-bold">Tình trạng</label><input type="text" id="carStatus" class="form-control" placeholder="Vd: Sẵn sàng giao"></div>
+                        <div class="col-6 mb-3"><label class="fw-bold">Bảo hành</label><input type="text" id="carWarranty" class="form-control" placeholder="Vd: 12 Tháng"></div>
+                    </div>
+                    <div class="mb-3"><label class="fw-bold">Link Ảnh (Cách nhau dấu phẩy)</label><input type="text" id="carImg" class="form-control" placeholder="anh1.jpg, anh2.jpg..." required></div>
+                    <button type="submit" class="btn btn-success w-100 fw-bold">LƯU XE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="newsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white"><h5 class="modal-title" id="newsModalTitle">Tin Tức</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <form id="newsForm">
+                    <input type="hidden" id="newsIndex">
+                    <div class="mb-3"><label class="fw-bold">Tiêu đề</label><input type="text" id="newsTitle" class="form-control" required></div>
+                    <div class="row">
+                        <div class="col-6 mb-3"><label class="fw-bold">Danh mục</label><select id="newsCategory" class="form-select"><option value="Thị trường">Thị trường</option><option value="Khuyến mãi">Khuyến mãi</option><option value="Kinh nghiệm">Kinh nghiệm</option></select></div>
+                        <div class="col-6 mb-3"><label class="fw-bold">Ngày</label><input type="date" id="newsDate" class="form-control" required></div>
+                    </div>
+                    <div class="mb-3"><label class="fw-bold">Link Ảnh bìa</label><input type="text" id="newsImg" class="form-control" required></div>
+                    <div class="mb-3"><label class="fw-bold">Mô tả</label><textarea id="newsDesc" class="form-control" rows="3"></textarea></div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">ĐĂNG BÀI</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar Menu */
+.list-group-item {
+    border: none;
+    padding: 12px 20px;
+    margin-bottom: 5px;
+    border-radius: 5px !important;
+    color: #555;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.list-group-item:hover {
+    background-color: #e9ecef;
+    color: #000;
+}
+
+.list-group-item.active {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(13, 110, 253, 0.3);
+}
+
+.list-group-item i {
+    width: 25px;
+}
+
+/* Bảng dữ liệu */
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.table td {
+    vertical-align: middle; /* Căn giữa nội dung theo chiều dọc */
+}
+
+/* Nút bấm */
+.btn {
+    border-radius: 4px;
+}
+
+/* Modal */
+.modal-header {
+    border-bottom: none;
+}
+.modal-footer {
+    border-top: none;
+}

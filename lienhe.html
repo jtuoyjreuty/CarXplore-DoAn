@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới Thiệu - CarXplore</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <h2>CarXplore</h2>
+    <ul class="head d-flex list-unstyled m-0 align-items-center">
+        <li class="mx-3"><a href="index.html" class="text-white text-decoration-none text-uppercase fw-bold small">Home</a></li>
+        <li class="mx-3"><a href="mauxe.html" class="text-white text-decoration-none text-uppercase fw-bold small">Models</a></li>
+        <li class="mx-3"><a href="gioithieu.html" class="text-white text-decoration-none text-uppercase fw-bold small">About Us</a></li>
+        <li class="mx-3"><a href="tintuc.html" class="text-white text-decoration-none text-uppercase fw-bold small">News</a></li>
+        <li class="mx-3"><a href="lienhe.html" class="text-white text-decoration-none text-uppercase fw-bold small active">Contact</a></li>
+    </ul>
+  </header>
+
+ <!-- HERO - ĐỒNG BỘ VỚI TRANG CHỦ -->
+   <section class="box d-flex flex-column justify-content-center align-items-center text-center text-white" style="min-height: 100vh; position: relative; overflow: hidden;">
+      <video src="videos/car2.webm" autoplay loop muted playsinline id="myvideo" poster="images/fallback-car.jpg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;"></video>
+      <div style="background: rgba(0,0,0,0.4); position: absolute; top:0; left:0; width:100%; height:100%; z-index: 0;"></div> <div style="z-index: 1;">
+          <h1 class="display-1 fw-bold text-uppercase" style="letter-spacing: 5px;">Find Your Car</h1>
+          <h3 class="fw-light text-uppercase spacing-3">Find your own path</h3>
+      </div>
+    </section>
+
+   <!-- FORM LIÊN HỆ -->
+  <section class="py-5" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/car3.jpg') no-repeat center center/cover;">
+      <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg p-4 p-md-5" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-uppercase">Contact Us</h2>
+                        <p class="text-muted">Have any questions? We would love to hear from you.</p>
+                    </div>
+
+                    <form action="userinfo.html" method="post" id="contactForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="userName" name="user" placeholder="Your Name" required>
+                                    <label for="userName">Username</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="emailId" name="email" placeholder="Email Address" required>
+                                    <label for="emailId">Email Id</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="mobileNumber" name="mobile" placeholder="Mobile Number" required>
+                                    <label for="mobileNumber">Mobile Number</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea class="form-control" placeholder="Leave a comment here" id="comments" name="comments" style="height: 100px"></textarea>
+                                    <label for="comments">Comments</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                                    <label class="form-check-label small text-muted" for="invalidCheck">
+                                        Agree to terms and conditions
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button class="btn btn-primary btn-lg w-100 shadow-sm fw-bold" type="submit">Submit form</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+      </div>
+	  </section>
+	  
+	  <section class="py-5 bg-light">
+      <div class="container">
+          <div class="mb-4">
+              <h3 class="fw-bold text-uppercase border-start border-4 border-danger ps-3">
+                  Bản đồ đường đi
+              </h3>
+              <p class="text-muted small ms-3 mt-1">Ghé thăm showroom CarXplore để trải nghiệm xe trực tiếp</p>
+          </div>
+
+          <div class="card border-0 shadow-sm p-2">
+              <div class="ratio ratio-21x9" style="max-height: 500px;">
+                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3728.0756688052593!2d106.02677217471009!3d20.86900009324762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135bb17524f8beb%3A0x7dba0502a74fc6fc!2zxJDhuqFvIEtow6osIFRydW5nIEjGsG5nLCBZw6puIE3hu7ksIEjGsG5nIFnDqm4sIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1763885593673!5m2!1svi!2s" style="border:0;" allowfullscreen="" loading="lazy"></iframe></iframe>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">Contact</h5>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Đạo Khê, Yên Mỹ, Hưng Yên</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> 0355 121 238</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> carxplore@.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">About us</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Frequently Asked Questions</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Vehicle Maintenance Service</a></li>
+				        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">follow me </h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>              
+            <div class="border-top border-secondary mt-5 pt-3 text-center small text-white-50">
+                © 2025 CarXplore. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+<!-- Script form liên hệ -->
+    <script>
+      document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(this));
+        let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+        contacts.push(data);
+        localStorage.setItem('contacts', JSON.stringify(contacts));
+        alert('Cảm ơn bạn! Thông tin đã được gửi.');
+        this.reset();
+      });
+    </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

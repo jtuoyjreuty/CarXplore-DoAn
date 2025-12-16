@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford Ranger Wildtrak 2022 - CarXplore</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS CHUNG --- */
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', sans-serif; color: #333; }
+        a { text-decoration: none; }
+        ul { list-style: none; padding-left: 0; }
+
+        /* --- GALLERY ẢNH --- */
+        .main-img-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            height: 480px;
+            cursor: zoom-in;
+            background: #000;
+        }
+        .main-img {
+            width: 100%; height: 100%; object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        .main-img:hover { transform: scale(1.05); }
+
+        .thumb-box { display: flex; flex-direction: column; gap: 10px; height: 480px; overflow-y: auto; }
+        .thumb-img {
+            width: 100%; height: 112px; object-fit: cover;
+            border-radius: 6px; cursor: pointer; border: 2px solid #ddd; opacity: 0.7; transition: 0.2s;
+        }
+        .thumb-img.active, .thumb-img:hover { border-color: #dc3545; opacity: 1; }
+
+        /* --- GIÁ & THÔNG SỐ --- */
+        .price-banner {
+            background: linear-gradient(to right, #ffebee, #fff);
+            border-left: 6px solid #dc3545;
+            padding: 20px; margin: 25px 0;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .price-text { color: #dc3545; font-size: 32px; font-weight: 800; margin: 0; }
+
+        .specs-table { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .specs-row { display: flex; border-bottom: 1px solid #f0f0f0; padding: 12px 20px; align-items: center; }
+        .specs-row:last-child { border-bottom: none; }
+        .specs-row:hover { background-color: #fafafa; }
+        .specs-label { width: 40%; color: #666; font-weight: 600; }
+        .specs-value { width: 60%; color: #222; font-weight: 700; }
+
+        /* --- SIDEBAR --- */
+        .sidebar-box {
+            background: white; padding: 20px; border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 25px;
+        }
+        
+        .hotline-sticky {
+            background: #dc3545; color: white; text-align: center;
+            padding: 15px; font-size: 20px; font-weight: bold;
+            border-radius: 50px; margin-top: 15px; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+        .sidebar-title { font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; position: relative; }
+        .sidebar-title::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: #dc3545; }
+
+        .news-item { display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-start; border-bottom: 1px dashed #eee; padding-bottom: 15px; }
+        .news-item:last-child { border-bottom: none; margin-bottom: 0; }
+        .news-item img { width: 90px; height: 65px; object-fit: cover; border-radius: 4px; }
+        .news-item h6 { font-size: 14px; line-height: 1.4; margin: 0; color: #333; font-weight: 600; transition: 0.2s; }
+        .news-item:hover h6 { color: #dc3545; }
+
+        /* Footer */
+        .hover-white:hover { color: #fff !important; padding-left: 5px; transition: 0.3s; }
+    </style>
+</head>
+
+<body>
+
+    <header class="bg-dark d-flex justify-content-between align-items-center px-4 py-3 sticky-top shadow">
+        <h2 class="text-white m-0" style="font-weight: 800; letter-spacing: 2px;">CarXplore</h2>
+        <ul class="head d-flex list-unstyled m-0 align-items-center gap-4 d-none d-md-flex">        
+            <li class="mx-3"><a href="index.html" class="text-white text-decoration-none text-uppercase fw-bold small">Home</a></li>
+            <li class="mx-3"><a href="mauxe.html" class="text-white text-decoration-none text-uppercase fw-bold small">Models</a></li>
+            <li class="mx-3"><a href="gioithieu.html" class="text-white text-decoration-none text-uppercase fw-bold small">About Us</a></li>
+            <li class="mx-3"><a href="tintuc.html" class="text-white text-decoration-none text-uppercase fw-bold small">News</a></li>
+            <li class="mx-3"><a href="lienhe.html" class="text-white text-decoration-none text-uppercase fw-bold small">Contact</a></li>
+        </ul>
+    </header>
+
+    <div class="container py-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html" class="text-muted">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a href="mauxe.html" class="text-muted">Xe Bán tải</a></li>
+                <li class="breadcrumb-item active fw-bold text-dark">Ford Ranger Wildtrak 2022</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row g-4">
+            
+            <div class="col-lg-8">
+                <h1 class="fw-bold text-uppercase mb-3" style="font-size: 28px; color: #222;">FORD RANGER WILDTRAK 2.0L 4X4 AT 2022</h1>
+
+                <div class="row g-2 mb-4">
+                    <div class="col-md-9">
+                        <div class="main-img-box" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="syncModalImage()">
+                            <img src="images/fordranger.jpg" class="main-img" id="currentMainImg" alt="Ford Ranger">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="thumb-box">
+                            <img src="images/fordranger1.jpg" class="thumb-img active" onclick="changeImage(this)" alt="Thumb">
+                            <img src="images/fordranger2.jpg" class="thumb-img" onclick="changeImage(this)" alt="Thumb">
+                            <img src="images/fordranger3.jpg" class="thumb-img" onclick="changeImage(this)" alt="Thumb">
+                            <img src="images/fordranger4.jpg" class="thumb-img" onclick="changeImage(this)" alt="Thumb">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-banner">
+                    <div>
+                        <span class="d-block text-muted small mb-1">Giá bán ưu đãi tháng này:</span>
+                        <p class="price-text">850.000.000 VNĐ</p>
+                    </div>
+                </div>
+
+                <h4 class="fw-bold mb-3 text-uppercase border-start border-4 border-danger ps-2">Thông số kỹ thuật</h4>
+                <div class="specs-table mb-5">
+                    <div class="row g-0">
+                        <div class="col-md-6 border-end">
+                            <div class="specs-row"><span class="specs-label">Xuất xứ:</span> <span class="specs-value">Lắp ráp VN</span></div>
+                            <div class="specs-row"><span class="specs-label">Dòng xe:</span> <span class="specs-value">Bán tải (Pickup)</span></div>
+                            <div class="specs-row"><span class="specs-label">Năm SX:</span> <span class="specs-value">2022</span></div>
+                            <div class="specs-row"><span class="specs-label">Odo:</span> <span class="specs-value text-danger">32.000 Km</span></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="specs-row"><span class="specs-label">Nhiên liệu:</span> <span class="specs-value">Máy dầu (Diesel)</span></div>
+                            <div class="specs-row"><span class="specs-label">Hộp số:</span> <span class="specs-value">Tự động 10 cấp</span></div>
+                            <div class="specs-row"><span class="specs-label">Màu xe:</span> <span class="specs-value">Vàng Luxe</span></div>
+                            <div class="specs-row"><span class="specs-label">Động cơ:</span> <span class="specs-value">Bi-Turbo 2.0L</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="fw-bold mb-3 text-uppercase border-start border-4 border-danger ps-2">Mô tả chi tiết</h4>
+                <div class="bg-white p-4 rounded shadow-sm content-text" style="line-height: 1.8; text-align: justify;">
+                    <p>CarXplore hân hạnh giới thiệu "Ông Vua Bán Tải" <strong>Ford Ranger Wildtrak 2022</strong>. Xe bản cao cấp nhất 2 cầu, trang bị full công nghệ, phù hợp cho cả đi phố và Off-road.</p>
+                    <p><strong>Trang bị nổi bật:</strong></p>
+                    <ul>
+                        <li>Động cơ Bi-Turbo 2.0L mạnh mẽ kết hợp hộp số 10 cấp mượt mà.</li>
+                        <li>Màn hình giải trí trung tâm đặt dọc 12 inch giao diện SYNC 4 hiện đại.</li>
+                        <li>Đèn pha LED Matrix thông minh, Camera 360 độ, Sạc không dây.</li>
+                        <li>Ghế da pha nỉ thể thao thêu chữ Wildtrak đặc trưng.</li>
+                    </ul>
+                    
+                    <div class="alert alert-success border-0 shadow-sm mt-3">
+                        <h6 class="fw-bold"><i class="fas fa-award me-2"></i>CAM KẾT CHẤT LƯỢNG:</h6>
+                        <ul class="mb-0 list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i> Máy số nguyên bản, chưa hạ máy.</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Không đâm đụng ảnh hưởng khung gầm.</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Bao check hãng Ford toàn quốc.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                
+                <div class="sidebar-box text-center border-top border-5 border-danger">
+                    <h5 class="fw-bold">LIÊN HỆ TƯ VẤN</h5>
+                    <p class="text-muted small mb-2">Hỗ trợ xem xe & lái thử 24/7</p>
+                    <div class="hotline-sticky" onclick="window.location.href='tel:0355121238'">
+                        <i class="fas fa-phone-volume me-2"></i> 0355 121 238
+                    </div>                 
+                </div>
+
+                <div class="sidebar-box">
+                    <h6 class="sidebar-title">CHÍNH SÁCH BÁN HÀNG</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex"><i class="fas fa-shield-alt text-primary fs-5 me-3"></i> <span>Bảo hành động cơ & hộp số 12 tháng.</span></li>
+                        <li class="mb-3 d-flex"><i class="fas fa-hand-holding-usd text-primary fs-5 me-3"></i> <span>Hỗ trợ trả góp 70% giá trị xe.</span></li>
+                        <li class="mb-3 d-flex"><i class="fas fa-shipping-fast text-primary fs-5 me-3"></i> <span>Giao xe tận nhà toàn quốc.</span></li>
+                        <li class="mb-0 d-flex"><i class="fas fa-sync-alt text-primary fs-5 me-3"></i> <span>Đổi xe cũ lấy xe mới giá tốt nhất.</span></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-box">
+                    <h6 class="sidebar-title">CÁC DÒNG XE KHÁC</h6>
+                    
+                    <a href="#" class="news-item">
+                        <img src="images/car1.jpg" alt="Car">
+                        <div>
+                            <h6>Toyota Vios 1.5G 2021</h6>
+                            <span class="text-danger fw-bold small">450 Triệu</span>
+                        </div>
+                    </a>
+                    <a href="#" class="news-item">
+                        <img src="images/car4.jpg" alt="Car">
+                        <div>
+                            <h6>Honda CR-V L Sensing 2023</h6>
+                            <span class="text-danger fw-bold small">980 Triệu</span>
+                        </div>
+                    </a>
+                    <a href="#" class="news-item">
+                        <img src="images/car6.jpg" alt="Car">
+                        <div>
+                            <h6>Hyundai SantaFe Premium</h6>
+                            <span class="text-danger fw-bold small">1.150 Triệu</span>
+                        </div>
+                    </a>
+                </div>
+
+            </div> 
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">Contact</h5>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Đạo Khê, Yên Mỹ, Hưng Yên</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> 0355 121 238</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> carxplore@.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">About us</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Frequently Asked Questions</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Vehicle Maintenance Service</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50 hover-white">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">Follow me</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">Map</h5>
+                    <div class="ratio ratio-16x9 border border-secondary rounded">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3728.0756688052593!2d106.02677217471009!3d20.86900009324762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135bb17524f8beb%3A0x7dba0502a74fc6fc!2zxJDhuqFvIEtow6osIFRydW5nIEjGsG5nLCBZw6puIE3hu7ksIEjGsG5nIFnDqm4sIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1763885593673!5m2!1svi!2s" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-3 text-center small text-white-50">
+                © 2025 CarXplore. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0 position-relative text-center">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="" id="modalImage" class="img-fluid rounded shadow-lg" alt="Zoom Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 1. Hàm đổi ảnh khi click ảnh nhỏ
+        function changeImage(element) {
+            var newSrc = element.src;
+            var mainImg = document.getElementById('currentMainImg');
+            
+            // Hiệu ứng mờ đi rồi hiện lại
+            mainImg.style.opacity = 0;
+            setTimeout(function(){
+                mainImg.src = newSrc;
+                mainImg.style.opacity = 1;
+            }, 200);
+
+            // Cập nhật ảnh trong Modal
+            document.getElementById('modalImage').src = newSrc;
+
+            // Đổi class active
+            var thumbs = document.querySelectorAll('.thumb-img');
+            thumbs.forEach(img => img.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // 2. Hàm đồng bộ ảnh khi bấm vào Ảnh To
+        function syncModalImage() {
+            var currentSrc = document.getElementById('currentMainImg').src;
+            document.getElementById('modalImage').src = currentSrc;
+        }
+    </script>
+</body>
+</html>

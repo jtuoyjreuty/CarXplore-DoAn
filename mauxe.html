@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Models - CarXplore</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="d-flex justify-content-between align-items-center px-4 py-3 bg-dark sticky-top shadow">
+    <h2 class="text-white m-0" style="font-weight: 800; letter-spacing: 2px;">CarXplore</h2>
+    
+    <ul class="head d-flex list-unstyled m-0 align-items-center gap-4 d-none d-md-flex">
+        <li><a href="index.html" class="text-white text-decoration-none text-uppercase fw-bold small">Home</a></li>
+        <li><a href="mauxe.html" class="text-warning text-decoration-none text-uppercase fw-bold small active">Models</a></li>
+        <li><a href="gioithieu.html" class="text-white text-decoration-none text-uppercase fw-bold small">About Us</a></li>
+        <li><a href="tintuc.html" class="text-white text-decoration-none text-uppercase fw-bold small">News</a></li>
+        <li><a href="lienhe.html" class="text-white text-decoration-none text-uppercase fw-bold small">Contact</a></li>
+        
+        <li id="auth-box" class="mx-3 fw-bold small"></li>
+    </ul>
+    
+    <button class="btn btn-outline-light d-md-none"><i class="fas fa-bars"></i></button>
+  </header>
+
+  <section class="bg-light py-4 border-bottom">
+      <div class="container">
+          <nav aria-label="breadcrumb">
+              <ol class="breadcrumb mb-0">
+                  <li class="breadcrumb-item"><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                  <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">All Models</li>
+              </ol>
+          </nav>
+      </div>
+  </section>
+
+  <section class="container py-5">
+    <div class="row">
+        
+        <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 80px; z-index: 1;">
+                <div class="card-header bg-dark text-white fw-bold">
+                    <i class="fas fa-filter me-2"></i> FILTER CARS
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Brand</label>
+                        <select class="form-select form-select-sm" id="filterBrand">
+                            <option value="all">All Brands</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Mazda">Mazda</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Hyundai">Hyundai</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Price Range</label>
+                        <select class="form-select form-select-sm" id="filterPrice">
+                            <option value="all">All Prices</option>
+                            <option value="under500">< 500 Million</option>
+                            <option value="500to1000">500 Million - 1 Billion</option>
+                            <option value="over1000">> 1 Billion</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-danger w-100 btn-sm fw-bold" onclick="filterCars()">APPLY FILTER</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="row g-4" id="carGrid">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-danger" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>       
+        </div>
+
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">Contact</h5>
+                    <ul class="list-unstyled small text-white-50">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Đạo Khê, Yên Mỹ, Hưng Yên</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> 0355 121 238</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> carxplore@.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">About us</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Frequently Asked Questions</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Vehicle Maintenance Service</a></li>
+				        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Privacy Policy</a></li>
+                        <li><a href="#" class="text-decoration-none text-white-50 hover-white mb-2 d-block">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">follow me </h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-uppercase fw-bold text-primary mb-4">map</h5>
+                    <div class="ratio ratio-16x9 border border-secondary rounded">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3728.0756688052593!2d106.02677217471009!3d20.86900009324762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135bb17524f8beb%3A0x7dba0502a74fc6fc!2zxJDhuqFvIEtow6osIFRydW5nIEjGsG5nLCBZw6puIE3hu7ksIEjGsG5nIFnDqm4sIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1763885593673!5m2!1svi!2s" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-3 text-center small text-white-50">
+                © 2025 CarXplore. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+
+  <script>
+    function filterCars() {
+        // 1. Lấy giá trị người dùng chọn
+        var selectedBrand = document.getElementById('filterBrand').value;
+        var selectedPrice = document.getElementById('filterPrice').value;
+
+        // 2. Lấy danh sách tất cả các xe đang hiển thị (được tạo bởi script.js)
+        var cars = document.querySelectorAll('.car-item');
+
+        // 3. Duyệt qua từng xe để ẩn/hiện
+        cars.forEach(function(car) {
+            var carBrand = car.getAttribute('data-brand');
+            var carPrice = parseInt(car.getAttribute('data-price'));
+            
+            // Kiểm tra Hãng
+            var brandMatch = (selectedBrand === 'all' || carBrand === selectedBrand);
+
+            // Kiểm tra Giá
+            var priceMatch = false;
+            if (selectedPrice === 'all') {
+                priceMatch = true;
+            } else if (selectedPrice === 'under500') {
+                priceMatch = (carPrice < 500000000);
+            } else if (selectedPrice === '500to1000') {
+                priceMatch = (carPrice >= 500000000 && carPrice <= 1000000000);
+            } else if (selectedPrice === 'over1000') {
+                priceMatch = (carPrice > 1000000000);
+            }
+
+            // 4. Ẩn/Hiện
+            if (brandMatch && priceMatch) {
+                car.style.display = 'block'; // Hiện (Bootstrap dùng col, nhưng block cũng ổn)
+                // Để đẹp hơn với grid Bootstrap thì nên dùng:
+                car.parentElement.style.display = 'block'; // Nếu car-item là con trực tiếp
+                // Tuy nhiên trong script.js tôi viết class .car-item nằm ngay ở thẻ col, nên:
+                car.style.display = 'block';
+            } else {
+                car.style.display = 'none';
+            }
+        });
+    }
+  </script>
+</body>
+</html>
